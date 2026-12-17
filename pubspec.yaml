@@ -1,0 +1,31 @@
+name: vrlizate_ar
+description: Pure Dart AR spatial measurement, room volume scanning, normalized ARCore/ARKit
+  poses, plane geometry, and pluggable ArService contracts for VRlizate SDK.
+version: 1.0.0
+homepage: https://github.com/Open-Neom/vrlizate_ar
+repository: https://github.com/Open-Neom/vrlizate_ar
+issue_tracker: https://github.com/Open-Neom/vrlizate_ar/issues
+topics:
+  - ar
+  - arcore
+  - arkit
+  - measurement
+  - spatial-computing
+
+platforms:
+  android:
+  ios:
+  macos:
+  windows:
+  linux:
+  web:
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0
