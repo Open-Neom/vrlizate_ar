@@ -1,14 +1,17 @@
+import 'package:vrlizate_core/vrlizate_core.dart';
+
 import '../models/ar_enums.dart';
 import '../models/ar_hit_result.dart';
 import '../models/ar_measurement.dart';
 import '../models/ar_plane.dart';
 
 /// Unified AR service interface — abstracts ARKit and ARCore.
-abstract class ArService {
+abstract class ArService implements VrArPlaneRepository {
   /// Which platform is active.
   ArPlatform get platform;
 
   /// Whether AR is supported on this device.
+  @override
   Future<bool> isSupported();
 
   /// Current tracking state.
@@ -27,11 +30,13 @@ abstract class ArService {
   Future<void> removeMarker(String markerId);
 
   /// Remove all markers.
+  @override
   Future<void> clearMarkers();
 
   /// Add a distance line between two markers.
   Future<void> addDistanceLine(String markerIdA, String markerIdB, ArMeasurement measurement);
 
   /// Clean up resources.
+  @override
   Future<void> dispose();
 }

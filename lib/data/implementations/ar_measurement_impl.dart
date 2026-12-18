@@ -1,8 +1,12 @@
+import 'package:vector_math/vector_math.dart';
+import 'package:vrlizate_core/vrlizate_core.dart';
+
 import '../../domain/models/ar_measurement.dart';
 import '../../domain/use_cases/ar_measurement_service.dart';
 
 /// In-memory measurement tracking for AR sessions.
-class ArMeasurementImpl implements ArMeasurementService {
+class ArMeasurementImpl
+    implements ArMeasurementService, VrArMeasurementUseCase {
   static const int maxMeasurements = 512;
 
   final _measurements = <ArMeasurement>[];
@@ -53,6 +57,10 @@ class ArMeasurementImpl implements ArMeasurementService {
     _depth = null;
     _height = null;
   }
+
+  @override
+  double measureDistanceMeters(Vector3 pointA, Vector3 pointB) =>
+      (pointA - pointB).length;
 
   @override
   bool get isRoomComplete => _width != null && _depth != null && _height != null;
